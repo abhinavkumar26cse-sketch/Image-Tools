@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ImageTools - simple, private image compression and conversion tools.">
+  <meta name="theme-color" content="#101828">
+  <title>ImageTools — Image tools made simple</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ImageTools home">
+      <span class="brand-mark">IT</span><span>Image<span class="brand-light">Tools</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#tools">Tools</a><a href="#how-it-works">How it works</a><a href="#privacy">Privacy</a>
+    </nav>
+    <a class="header-cta" href="#tools">Explore tools <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY IMAGE WORKSPACE</div>
+      <h1>Images, made<br><span>effortlessly simple.</span></h1>
+      <p class="hero-copy">Compress, resize and convert your images in a few clicks. No complicated software. No account required.</p>
+      <a class="primary-button" href="#tools">Explore all tools <span aria-hidden="true">↓</span></a>
+      <div class="trust-row"><span>✓ Free to use</span><span>✓ Works in your browser</span><span>✓ Private by design</span></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-card-back"><span class="art-file">PNG</span><div class="art-lines"></div></div>
+        <div class="art-card art-card-front"><div class="art-image"><span>✦</span></div><div class="art-file-info"><b>your-image.jpg</b><small>Ready to transform</small></div><span class="art-check">✓</span></div>
+        <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <section class="tools-section section-wrap" id="tools">
+      <div class="section-heading">
+        <div><div class="section-kicker">THE TOOLKIT</div><h2>What would you like to do?</h2></div>
+        <p>Choose a tool to get started.<br>Your files stay on your device.</p>
+      </div>
+
+      <div class="tool-grid">
+        <button class="tool-card selected" data-tool="compress">
+          <span class="tool-icon icon-purple">▤</span><span class="tool-label">IMAGE COMPRESSOR</span>
+          <strong>Compress image</strong><span class="tool-description">Make image files smaller while keeping them looking great.</span><span class="tool-arrow">↗</span>
+        </button>
+        <button class="tool-card" data-tool="pdf">
+          <span class="tool-icon icon-red">▧</span><span class="tool-label">IMAGE CONVERTER</span>
+          <strong>JPG to PDF</strong><span class="tool-description">Turn one or more images into a shareable PDF.</span><span class="tool-arrow">↗</span>
+        </button>
+        <button class="tool-card" data-tool="resize">
+          <span class="tool-icon icon-blue">↗</span><span class="tool-label">IMAGE EDITOR</span>
+          <strong>Resize image</strong><span class="tool-description">Set custom dimensions for your image in pixels.</span><span class="tool-arrow">↗</span>
+        </button>
+        <button class="tool-card" data-tool="convert">
+          <span class="tool-icon icon-green">⇄</span><span class="tool-label">FORMAT CONVERTER</span>
+          <strong>Convert to JPG / PNG / WebP</strong><span class="tool-description">Convert images between popular image formats.</span><span class="tool-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="workspace">
+      <div class="workspace section-wrap">
+        <div class="workspace-top">
+          <div><div class="section-kicker">IMAGE WORKSPACE</div><h2 id="workspace-title">Compress your image</h2><p id="workspace-subtitle">Reduce file size with a quality setting you control.</p></div>
+          <span class="local-badge"><span></span> LOCAL PROCESSING</span>
+        </div>
+
+        <div class="workspace-panel">
+          <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Choose or drop image files">
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="upload-icon">↑</div>
+            <h3>Drop your images here</h3>
+            <p>or <span class="browse-link">browse files</span> from your device</p>
+            <small>JPG, PNG or WebP · Up to 20 MB per image</small>
+          </div>
+
+          <div class="file-list" id="file-list" aria-live="polite">
+            <div class="empty-state">Your selected images will appear here.</div>
+          </div>
+
+          <div class="tool-options" id="tool-options">
+            <div class="option-block" data-option="compress">
+              <div class="option-heading"><label for="quality">Image quality</label><strong><span id="quality-value">75</span>%</strong></div>
+              <input id="quality" type="range" min="10" max="95" value="75">
+              <div class="range-labels"><span>Smaller file</span><span>Better quality</span></div>
+            </div>
+            <div class="option-block hidden" data-option="resize">
+              <label>New dimensions (pixels)</label>
+              <div class="dimension-row"><input id="resize-width" type="number" min="1" max="10000" placeholder="Width"><span>×</span><input id="resize-height" type="number" min="1" max="10000" placeholder="Height"></div>
+              <label class="check-label"><input id="keep-ratio" type="checkbox" checked> Keep aspect ratio</label>
+            </div>
+            <div class="option-block hidden" data-option="convert">
+              <label for="output-format">Convert image to</label>
+              <select id="output-format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+            </div>
+            <div class="option-block hidden" data-option="pdf">
+              <label for="page-size">PDF page size</label>
+              <select id="page-size"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit image to page</option></select>
+              <p class="option-note">Each image is placed on its own PDF page.</p>
+            </div>
+          </div>
+
+          <div class="workspace-actions">
+            <button class="text-button" id="clear-button" type="button">Clear files</button>
+            <button class="primary-button action-button" id="process-button" type="button" disabled>Compress images <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section section-wrap" id="how-it-works">
+      <div class="section-kicker">NO LEARNING CURVE</div><h2>Three steps. That's it.</h2>
+      <div class="steps-grid">
+        <article><span class="step-number">01</span><h3>Choose your images</h3><p>Pick files from your device or drag them into the workspace.</p></article>
+        <article><span class="step-number">02</span><h3>Choose your settings</h3><p>Set your preferred quality, dimensions or output format.</p></article>
+        <article><span class="step-number">03</span><h3>Download your result</h3><p>Process your images and save the finished files to your device.</p></article>
+      </div>
+    </section>
+
+    <section class="privacy-band" id="privacy"><div class="section-wrap privacy-inner"><div class="privacy-icon">⌑</div><div><h2>Your images stay yours.</h2><p>This starter version processes supported images inside your browser. Files are not sent to an ImageTools server.</p></div><span class="privacy-check">✓ Private by design</span></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">IT</span><span>Image<span class="brand-light">Tools</span></span></a><span>Simple tools for everyday images.</span><span>© <span id="year"></span> ImageTools</span></footer>
+</body>
+</html>
